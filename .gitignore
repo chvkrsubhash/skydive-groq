@@ -1,0 +1,25 @@
+# Secrets & environment
+backend/.env
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.venv/
+venv/
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
