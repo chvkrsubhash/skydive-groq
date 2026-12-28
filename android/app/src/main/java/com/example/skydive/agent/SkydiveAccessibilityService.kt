@@ -49,13 +49,13 @@ class SkydiveAccessibilityService : AccessibilityService() {
     }
 
     override fun onUnbind(intent: Intent?): Boolean {
-        clearCache()
+        clearNodeCaches()
         instance = null
         return super.onUnbind(intent)
     }
 
     override fun onDestroy() {
-        clearCache()
+        clearNodeCaches()
         instance = null
         super.onDestroy()
     }
@@ -87,7 +87,7 @@ class SkydiveAccessibilityService : AccessibilityService() {
     }
 
     fun captureUiTree(): JSONArray {
-        clearCache()
+        clearNodeCaches()
         val result = JSONArray()
 
         if (isCurrentAppBlocked()) {
@@ -284,7 +284,7 @@ class SkydiveAccessibilityService : AccessibilityService() {
         }
     }
 
-    private fun clearCache() {
+    private fun clearNodeCaches() {
         nodeCache.clear()
         boundsCache.clear()
     }

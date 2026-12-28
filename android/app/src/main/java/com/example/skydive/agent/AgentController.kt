@@ -103,7 +103,9 @@ class AgentController(
     fun runGoal(goal: String) {
         val trimmed = goal.trim()
         if (trimmed.isEmpty()) {
-            updateStatus("Enter a goal first")
+            scope.launch {
+                updateStatus("Enter a goal first")
+            }
             return
         }
 
